@@ -3,219 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hướng dẫn cài đặt Locket Gold</title>
+    <title>Hướng dẫn cài đặt Locket</title>
     <style>
-        /* Đảm bảo bạn đã có đoạn này trong thẻ <style> */
-.img-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-.img-stack img {
-    width: 100%;
-    height: auto;
-    border-radius: 15px;
-    border: 1px solid #e2e8f0;
-    object-fit: cover;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-}
-        * { box-sizing: border-box; transition: all 0.3s ease; }
-        
+        :root {
+            --primary-color: #fffc00;
+            --bg-color: #000000;
+            --text-color: #ffffff;
+        }
+
         body {
-            font-family: 'Inter', -apple-system, system-ui, sans-serif;
-            background: #eef2ff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
             margin: 0;
             display: flex;
             justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            color: #1e293b;
+            padding: 20px;
         }
 
         .container {
-            width: 95%;
-            max-width: 420px;
-            background: #fff;
-            border-radius: 30px;
-            padding: 30px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
             text-align: center;
         }
 
-        h1 {
-            font-size: 24px;
-            margin-bottom: 5px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            color: #1e293b;
+        .progress-bar {
+            background: #333;
+            border-radius: 10px;
+            height: 10px;
+            margin: 20px 0;
+            overflow: hidden;
         }
 
-        .progress {
-            color: #64748b;
-            font-size: 14px;
-            margin-bottom: 25px;
-            font-weight: 600;
-            background: #f1f5f9;
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
+        #progress-fill {
+            background: var(--primary-color);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
         }
 
+        #step-text {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* Ẩn các bước mặc định */
         .step {
             display: none;
-            text-align: left;
-            animation: fadeIn 0.4s ease;
+            animation: fadeIn 0.5s ease;
         }
 
-        .step.active { display: block; }
-
-        .step h2 {
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #3b82f6;
-            margin-bottom: 8px;
-        }
-
-        .step p {
-            font-size: 17px;
-            font-weight: 500;
-            line-height: 1.5;
-            margin-bottom: 20px;
-        }
-
-        .input-field {
-            text-align: left;
-            margin-bottom: 15px;
-        }
-
-        .input-field label {
+        /* Chỉ hiện bước có class active */
+        .step.active {
             display: block;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: #475569;
         }
 
-        .input-field input {
+        .step img {
             width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            font-size: 15px;
-            outline: none;
+            border-radius: 15px;
+            margin-top: 15px;
+            border: 2px solid #333;
         }
-
-        .input-field input:focus { border-color: #3b82f6; }
 
         .img-grid {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-
-        .img-grid img {
-            width: 48%;
-            border-radius: 15px;
-            border: 1px solid #e2e8f0;
-            object-fit: cover;
-        }
-
-        .btn-link-dns {
-            display: block;
-            width: 100%;
-            padding: 16px;
-            background: #ef4444;
-            color: white;
-            text-decoration: none;
-            text-align: center;
-            border-radius: 15px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
-        }
-
-        .btn-link-dns:hover { transform: scale(1.02); background: #dc2626; }
-
-        .account-box {
-            background: #f8fafc;
-            border: 2px dashed #cbd5e1;
-            padding: 15px;
-            border-radius: 16px;
-            margin: 15px 0;
-        }
-
-        .input-group { margin-bottom: 12px; }
-        .input-group label {
-            display: block;
-            font-size: 12px;
-            font-weight: 600;
-            color: #64748b;
-            margin-bottom: 4px;
-        }
-
-        .copy-wrapper {
-            display: flex;
-            gap: 8px;
-        }
-
-        .copy-wrapper input {
-            flex: 1;
-            padding: 10px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            font-size: 14px;
-            background: #fff;
-            outline: none;
-            color: #334155;
-            font-family: monospace;
-        }
-
-        .btn-copy {
-            padding: 8px 15px;
-            background: #10b981;
-            color: white;
-            font-size: 13px;
-            border-radius: 10px;
-            border: none;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .note {
-            background: #fffbeb;
-            padding: 12px;
-            border-left: 4px solid #f59e0b;
-            font-size: 13px;
-            border-radius: 8px;
-            margin-top: 10px;
-            color: #92400e;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
         }
 
         .buttons {
-            display: flex;
-            gap: 12px;
             margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            position: sticky;
+            bottom: 20px;
         }
 
-        .btn-nav {
-            flex: 1;
-            padding: 16px;
+        button {
+            padding: 15px 25px;
+            border-radius: 30px;
             border: none;
-            border-radius: 50px;
-            font-size: 16px;
-            font-weight: 600;
+            font-weight: bold;
             cursor: pointer;
+            flex: 1;
+            font-size: 16px;
+            transition: 0.2s;
         }
-        
 
-        .btn-prev { background: #f1f5f9; color: #475569; }
-        .btn-next { background: #3b82f6; color: #fff; }
-        .btn-next:disabled { background: #cbd5e1; cursor: not-allowed; }
+        .btn-prev { background: #333; color: white; }
+        .btn-next { background: var(--primary-color); color: black; }
+        
+        button:active { transform: scale(0.95); }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
@@ -226,127 +107,121 @@
 <body>
 
 <div class="container">
-    <h1>📘 Cài đặt Locket</h1>
-    <div class="progress" id="step-text">Khởi tạo</div>
+    <h1>Cài đặt Locket</h1>
+    
+    <div class="progress-bar">
+        <div id="progress-fill"></div>
+    </div>
+    <span id="step-text">Bước 1 / 11</span>
 
     <div class="step active">
-        <h2>Xin chào 👋</h2>
-        <p>Vui lòng nhập thông tin để mình hỗ trợ bạn tốt nhất.</p>
-        <div class="input-field">
-            <label>Họ và tên:</label>
-            <input type="text" id="full-name" placeholder="Ví dụ: Nguyễn Văn A">
-        </div>
-        <div class="input-field">
-            <label>Số điện thoại Zalo:</label>
-            <input type="tel" id="zalo-phone" placeholder="Ví dụ: 090xxxxxxx">
-        </div>
-        <div class="note">Thông tin giúp chúng mình nhận diện tài khoản của bạn nhanh hơn.</div>
-    </div>
-
-    <div class="step">
         <h2>Bước 1</h2>
-        <p>Xóa ứng dụng <b>Locket</b> cũ khỏi thiết bị của bạn.</p>
+        <p>Xóa ứng dụng <b>Locket</b> gốc đang có trên máy của bạn.</p>
         <div class="img-grid">
-            <img src="1.jpg" alt="Xóa app 1">
-            <img src="1.1.jpg" alt="Xóa app 2">
+            <img src="1.jpg" alt="Xóa app">
+            <img src="1.1.jpg" alt="Xóa app">
         </div>
     </div>
 
     <div class="step">
         <h2>Bước 2</h2>
-        <p>Truy cạp: <b>sweep.id.vn, </b>sau đó vào<b> website</b>.</p>
+        <p>Truy cập web <b>sweep.id.vn</b> và nhấn <b>"Website"</b>.</p>
         <div class="img-grid">
-            <img src="2.jpg" alt="truy cập sweep.id.vn">
-            <img src="2.1.jpg" alt="vào website">
+            <img src="2.jpg">
+            <img src="2.1.jpg">
         </div>
     </div>
 
     <div class="step">
         <h2>Bước 3</h2>
-        <p>Bấm vào nút "Cài đặt Locket" trên website.</p>
-        
-        <div class="img-grid">
-            <img src="3.jpg" style="width: 100%;" alt="Đăng nhập tài khoản">
-        </div>
+        <p>Bấm vào nút <b>"Cài đặt Locket"</b> trên website.</p>
+            <img src="3.jpg">
+    </div>
 
     <div class="step">
         <h2>Bước 4</h2>
         <p>Bấm vào nút <b>"Tôi đã hiểu"</b> ở cả 2 hình.</p>
         <div class="img-grid">
-            <img src="4.jpg" alt="Ảnh 1">
-            <img src="4.1.jpg" alt="Ảnh 2">
+            <img src="4.jpg">
+            <img src="4.1.jpg">
         </div>
     </div>
 
     <div class="step">
         <h2>Bước 5</h2>
-         <p>Bấm vào nút <b>"Tôi đã hiểu"</b> và bấm tiếp tục nút <b>"Xác nhận đã đọc hướng dẫn"</b>.</p>
+        <p>Bấm vào nút <b>"Tôi đã hiểu"</b> và bấm tiếp tục nút <b>"Xác nhận đã đọc hướng dẫn"</b>.</p>
         <div class="img-grid">
-            <img src="5.jpg" alt="Ảnh 1">
-            <img src="5.1.jpg" alt="Ảnh 2">
+            <img src="5.jpg">
+            <img src="5.1.jpg">
         </div>
     </div>
-
 
     <div class="step">
         <h2>Bước 6</h2>
         <p>Bấm vào nút <b>"Các lựa chọn khác"</b> và bấm vào nút <b>"Không nâng cấp"</b>.</p>
         <div class="img-grid">
-            <img src="6.jpg"  alt="Anh 1">
-            <img src="6.1.jpg" alt="Ảnh 2">
+            <img src="6.jpg">
+            <img src="6.1.jpg">
         </div>
     </div>
-    
+
     <div class="step">
         <h2>Bước 7</h2>
         <p>Bấm vào nút <b>"Lấy tài khoản"</b> và lấy tài khoản nào cũng được.</p>
         <div class="img-grid">
-            <img src="7.jpg"  alt="Anh 1">
-            <img src="7.1.jpg" alt="Ảnh 2">
+            <img src="7.jpg">
+            <img src="7.1.jpg">
         </div>
     </div>
 
     <div class="step">
         <h2>Bước 8</h2>
         <p>Truy cập vào <b>"Appstore"</b> và bấm <b>"Đăng xuất"</b>.</p>
-        <div class="img-grid">
-            <img src="8.jpg"  alt="Anh 1">
-            <img src="8.1.jpg" alt="Ảnh 2">
+       <div class="img-grid">
+            <img src="8.jpg">
+            <img src="8.1.jpg">
         </div>
+
         <div class="note">⚠️ <b>CỰC KỲ QUAN TRỌNG:</b> KHÔNG đăng nhập vào Cài đặt (Settings/iCloud). Chỉ đăng nhập trong App Store.</div>
+    
     </div>
 
     <div class="step">
         <h2>Bước 9</h2>
         <p>Bấm vào nút <b>"Không phải <Tên>"</b> Dán tài khoản + mật khẩu nãy sao chép vào ô bên dưới.</p>
         <div class="img-grid">
-            <img src="9.jpg"  alt="Anh 1">
-            <img src="9.1.jpg" alt="Ảnh 2">
+            <img src="9.jpg">
+            <img src="9.1.jpg">
         </div>
+
         <div class="note">⚠️ <b>CỰC KỲ QUAN TRỌNG:</b> KHÔNG đăng nhập vào Cài đặt (Settings/iCloud). Chỉ đăng nhập trong App Store.</div>
+
     </div>
 
     <div class="step">
         <h2>Bước 10</h2>
         <p>Bấm vào nút <b>"Các lựa chọn khác"</b> và bấm vào nút <b>"Không nâng cấp"</b>.</p>
         <div class="img-grid">
-            <img src="10.jpg"  alt="Anh 1">
-            <img src="10.1.jpg" alt="Ảnh 2">
+            <img src="10.jpg">
+            <img src="10.1.jpg">
         </div>
+
         <div class="note">⚠️ <b>CỰC KỲ QUAN TRỌNG:</b> KHÔNG đăng nhập vào Cài đặt (Settings/iCloud). Chỉ đăng nhập trong App Store.</div>
+
     </div>
 
     <div class="step">
         <h2>Bước 11</h2>
         <p>Quay lại trang lấy ID, bấm vào <b>"Cài đặt Locket"</b> trùng với ID mình lấy ở trên.</p>
         <div class="img-grid">
-            <img src="11.jpg"  alt="Anh 1">
-            <img src="11.1.jpg" alt="Ảnh 2">
+            <img src="11.jpg">
+            <img src="11.1.jpg">
         </div>
     </div>
+
     <div class="buttons">
-        <button class="btn-nav btn-prev" id="btnPrev" onclick="changeStep(-1)" style="visibility: hidden;">← Quay lại</button>
-        <button class="btn-nav btn-next" id="btnNext" onclick="changeStep(1)">Bắt đầu →</button>
+        <button id="btnPrev" class="btn-prev" onclick="changeStep(-1)">Quay lại</button>
+        <button id="btnNext" class="btn-next" onclick="changeStep(1)">Tiếp theo →</button>
     </div>
 </div>
 
@@ -354,113 +229,56 @@
     let currentStep = 0;
     const steps = document.querySelectorAll('.step');
     const stepText = document.getElementById('step-text');
+    const progressFill = document.getElementById('progress-fill');
     const btnPrev = document.getElementById('btnPrev');
     const btnNext = document.getElementById('btnNext');
-    
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbxK8_AWARZheR99qsdEVuZOyE2DR2e3e05oYreZOl5xOwmV1Je-EBenZHEdv31DDg0F/exec';
+
+    function updateUI() {
+        // 1. Hiện/Ẩn các bước
+        steps.forEach((step, index) => {
+            step.classList.toggle('active', index === currentStep);
+        });
+
+        // 2. Cập nhật số bước và thanh tiến trình
+        const totalSteps = steps.length;stepText.innerText = `Bước ${currentStep + 1} / ${totalSteps}`;
+        progressFill.style.width = `${((currentStep + 1) / totalSteps) * 100}%`;
+
+        // 3. Xử lý nút Quay lại
+        btnPrev.style.visibility = (currentStep === 0) ? 'hidden' : 'visible';
+
+        // 4. Xử lý nút Tiếp theo
+        if (currentStep === totalSteps - 1) {
+            btnNext.innerText = "Hoàn thành ✅";
+            btnNext.style.background = "#4CAF50";
+            btnNext.style.color = "white";
+        } else {
+            btnNext.innerText = "Tiếp theo →";
+            btnNext.style.background = "#fffc00";
+            btnNext.style.color = "black";
+        }
+
+        // Tự động cuộn lên đầu khi chuyển bước
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     function changeStep(n) {
-        if (currentStep === 0 && n === 1) {
-            const name = document.getElementById('full-name').value.trim();
-            const phone = document.getElementById('zalo-phone').value.trim();
+        currentStep += n;
 
-            if (name === "" || phone === "") {
-                alert("Bạn vui lòng điền đầy đủ Họ tên và SĐT nhé!");
-                return;
-            }
-
-            btnNext.innerText = "Đang lưu...";
-            btnNext.disabled = true;
-
-            fetch(scriptURL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: `name=${encodeURIComponent(name)}&phone=${encodeURIComponent(phone)}`
-            })
-            .then(() => {
-                btnNext.disabled = false;
-                moveNext();
-            })
-            .catch(error => {
-                console.error('Lỗi!', error);
-                btnNext.disabled = false;
-                moveNext();
-            });
-            return; 
+        // Nếu nhấn Hoàn thành ở bước cuối
+        if (currentStep >= steps.length) {
+            alert("Chúc mừng! Bạn đã cài đặt thành công.");
+            currentStep = steps.length - 1; 
+            return;
         }
 
-        n === 1 ? moveNext() : movePrev();
+        // Giới hạn không lùi quá bước 0
+        if (currentStep < 0) currentStep = 0;
+
+        updateUI();
     }
 
-    function moveNext() {
-        if (currentStep < steps.length - 1) {
-            steps[currentStep].classList.remove('active');
-            currentStep++;
-            updateUI();
-        } else {
-            alert("Chúc mừng! Bạn đã hoàn thành cài đặt Locket Gold.");
-        }
-    }
-
-    function movePrev() {
-        if (currentStep > 0) {
-            steps[currentStep].classList.remove('active');
-            currentStep--;
-            updateUI();
-        }
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-  // Lấy tất cả các bước
-  const steps = document.querySelectorAll(".step");
-  const btnNext = document.getElementById("btnNext");
-  const btnPrev = document.getElementById("btnPrev");
-
-  // Bắt đầu từ bước 0
-  let currentStep = 0;
-
-  // Gán class active cho bước đầu tiên
-  steps[currentStep].classList.add("active");
-
-  // Hàm cập nhật giao diện
-  function updateUI() {
-    steps.forEach((s, i) => {
-      s.classList.toggle("active", i === currentStep);
-    });
-
-    // Cập nhật text nút
-    if (currentStep === 0) {
-      btnNext.innerText = "Bắt đầu →";
-      btnPrev.style.visibility = "hidden";
-    } else if (currentStep === steps.length - 1) {
-      btnNext.innerText = "Xong ✅";
-      btnPrev.style.visibility = "visible";
-    } else {
-      btnNext.innerText = "Tiếp →";
-      btnPrev.style.visibility = "visible";
-    }
-  }
-
-  // Gắn sự kiện click cho nút
-  btnNext.addEventListener("click", () => {
-    if (currentStep < steps.length - 1) {
-      currentStep++;
-      updateUI();
-    }
-  });
-
-  btnPrev.addEventListener("click", () => {
-    if (currentStep > 0) {
-      currentStep--;
-      updateUI();
-    }
-  });
-
-  // Gọi ngay khi trang tải xong
-  updateUI();
-});
-
+    // Chạy ngay khi tải trang
+    document.addEventListener('DOMContentLoaded', updateUI);
 </script>
 
 </body>
